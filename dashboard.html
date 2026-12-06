@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard • CropYieldIoT</title>
+<link rel="stylesheet" href="css/styles-min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+<div class="container nav-container">
+<a href="index.html" class="logo"><i class="fas fa-seedling"></i> CropYield<span class="accent">IoT</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">Home</a></li>
+<li><a href="dashboard.html" class="active">Dashboard</a></li>
+<li><a href="index.html#team">Team</a></li>
+<li><a href="https://github.com/Sriram-554/IoT-Crop-Yield-Monitoring-System" target="_blank" class="btn-github"><i class="fab fa-github"></i> GitHub</a></li>
+</ul>
+<button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+</div>
+</nav>
+
+<div class="dashboard-page">
+<div class="dashboard-header">
+<div class="container">
+<h1><i class="fas fa-tachometer-alt"></i> Farm Dashboard</h1>
+<div class="dashboard-meta">
+<span><span class="status-dot"></span> System Online</span>
+<span><i class="fas fa-map-marker-alt"></i> Demo Farm – Guntur</span>
+<span><i class="fas fa-microchip"></i> ESP32-Node-01</span>
+<span><i class="fas fa-clock"></i> <span id="lastUpdate">just now</span></span>
+</div>
+</div>
+</div>
+
+<div class="container">
+<div class="metrics-grid">
+<div class="metric-card">
+<div class="metric-icon moisture"><i class="fas fa-tint"></i></div>
+<div class="metric-info"><h4>Soil Moisture</h4><div class="metric-value">42<span class="metric-unit">%</span></div><div class="metric-status ok">Optimal</div></div>
+</div>
+<div class="metric-card">
+<div class="metric-icon temp"><i class="fas fa-thermometer-half"></i></div>
+<div class="metric-info"><h4>Temperature</h4><div class="metric-value">28.4<span class="metric-unit">°C</span></div><div class="metric-status ok">Normal</div></div>
+</div>
+<div class="metric-card">
+<div class="metric-icon humidity"><i class="fas fa-cloud"></i></div>
+<div class="metric-info"><h4>Humidity</h4><div class="metric-value">65<span class="metric-unit">%</span></div><div class="metric-status ok">Good</div></div>
+</div>
+<div class="metric-card">
+<div class="metric-icon light"><i class="fas fa-sun"></i></div>
+<div class="metric-info"><h4>Light Intensity</h4><div class="metric-value">820<span class="metric-unit">lux</span></div><div class="metric-status warn">High</div></div>
+</div>
+</div>
+
+<div class="charts-row">
+<div class="chart-card">
+<h3><i class="fas fa-chart-line"></i> 24-Hour Trends</h3>
+<div class="chart-container"><canvas id="trendsChart"></canvas></div>
+</div>
+<div class="chart-card">
+<h3><i class="fas fa-chart-pie"></i> Parameter Status</h3>
+<div class="chart-container"><canvas id="statusChart"></canvas></div>
+</div>
+</div>
+
+<div class="prediction-card">
+<h3><i class="fas fa-seedling"></i> Yield Prediction</h3>
+<div class="prediction-result">
+<div class="prediction-value">4.85 <span style="font-size:1.2rem;font-weight:500">t/ha</span></div>
+<div class="prediction-meta">Crop: Paddy (IR-64) • Area: 1.2 ha • Sowing: 15 Jun 2026<br>Model: Random Forest v1.0 • Confidence: Moderate</div>
+</div>
+<div class="prediction-note"><i class="fas fa-info-circle"></i> Estimate based on historical data. Academic prototype only – not a guarantee of actual harvest.</div>
+</div>
+
+<div class="bottom-grid">
+<div class="alerts-list">
+<h3><i class="fas fa-bell"></i> Recent Alerts</h3>
+<div class="alert-item">
+<div class="alert-icon warn"><i class="fas fa-sun"></i></div>
+<div class="alert-content"><h5>Light intensity above threshold</h5><p>820 lux exceeded 750 lux limit • 12 min ago</p></div>
+</div>
+<div class="alert-item">
+<div class="alert-icon info"><i class="fas fa-tint"></i></div>
+<div class="alert-content"><h5>Soil moisture recovered</h5><p>Returned to optimal range • 2 hours ago</p></div>
+</div>
+</div>
+<div class="alerts-list">
+<h3><i class="fas fa-calendar-alt"></i> Current Crop Season</h3>
+<div style="display:grid;gap:0.6rem;font-size:0.9rem">
+<div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--text-muted)">Crop</span><strong>Paddy (IR-64)</strong></div>
+<div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--text-muted)">Sowing</span><strong>15 June 2026</strong></div>
+<div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--text-muted)">Area</span><strong>1.2 ha</strong></div>
+<div style="display:flex;justify-content:space-between;padding:0.4rem 0"><span style="color:var(--text-muted)">Days since sowing</span><strong id="daysSince">—</strong></div>
+</div>
+</div>
+</div>
+
+<p style="text-align:center;margin:2rem 0;color:var(--text-muted);font-size:0.85rem">
+Simulated dashboard for demonstration. Real data appears after hardware integration.
+</p>
+</div>
+</div>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-brand"><i class="fas fa-seedling"></i> CropYieldIoT</div>
+<p>Academic Prototype 2026-27</p>
+</div>
+</footer>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
