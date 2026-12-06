@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IoT-Based Crop Yield Monitoring & Prediction System</title>
+<link rel="stylesheet" href="css/styles-min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar">
+<div class="container nav-container">
+<a href="index.html" class="logo"><i class="fas fa-seedling"></i> CropYield<span class="accent">IoT</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#home" class="active">Home</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#architecture">Architecture</a></li>
+<li><a href="#tech">Tech Stack</a></li>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="#team">Team</a></li>
+<li><a href="https://github.com/Sriram-554/IoT-Crop-Yield-Monitoring-System" target="_blank" class="btn-github"><i class="fab fa-github"></i> GitHub</a></li>
+</ul>
+<button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+</div>
+</nav>
+
+<header id="home" class="hero">
+<div class="hero-bg"></div>
+<div class="container hero-content">
+<div class="hero-badge"><i class="fas fa-leaf"></i> Software Engineering PBL • II Year B.Tech CSE</div>
+<h1>IoT-Based Crop Yield<br><span class="gradient-text">Monitoring & Prediction</span></h1>
+<p class="hero-subtitle">Smart-agriculture prototype: ESP32 sensors, Flask backend, MySQL storage, web dashboard and Random Forest yield estimation.</p>
+<div class="hero-actions">
+<a href="dashboard.html" class="btn btn-primary"><i class="fas fa-chart-line"></i> View Dashboard</a>
+<a href="#architecture" class="btn btn-outline"><i class="fas fa-project-diagram"></i> Architecture</a>
+</div>
+<div class="hero-stats">
+<div class="stat"><span class="stat-value">4</span><span class="stat-label">Sensors</span></div>
+<div class="stat"><span class="stat-value">ESP32</span><span class="stat-label">Microcontroller</span></div>
+<div class="stat"><span class="stat-value">ML</span><span class="stat-label">Yield Prediction</span></div>
+<div class="stat"><span class="stat-value">8</span><span class="stat-label">Weeks SDLC</span></div>
+</div>
+</div>
+</header>
+
+<section class="section">
+<div class="container">
+<div class="section-header"><h2>Problem & Solution</h2></div>
+<div class="grid-2">
+<div class="card">
+<div class="card-icon danger"><i class="fas fa-exclamation-triangle"></i></div>
+<h3>The Problem</h3>
+<ul class="problem-card">
+<li>Manual observation of field conditions is incomplete</li>
+<li>Soil moisture, temperature, humidity & light change continuously</li>
+<li>Yield estimation is uncertain without integrated data</li>
+</ul>
+</div>
+<div class="card">
+<div class="card-icon success"><i class="fas fa-lightbulb"></i></div>
+<h3>Our Solution</h3>
+<ul class="solution-card">
+<li>Continuous IoT sensing of key field parameters</li>
+<li>Centralized storage & real-time web dashboard</li>
+<li>ML-based yield estimation with Random Forest</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="features" class="section features">
+<div class="container">
+<div class="section-header"><h2>Key Features</h2></div>
+<div class="features-grid">
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-microchip"></i></div><h3>IoT Sensor Node</h3><p>ESP32 collects soil moisture, temperature, humidity and light, then transmits over Wi-Fi.</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-server"></i></div><h3>Flask Backend</h3><p>Python Flask validates readings and manages farms, seasons and predictions in MySQL.</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-chart-area"></i></div><h3>Live Dashboard</h3><p>Browser interface with current readings, historical trends, alerts and yield estimates.</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-brain"></i></div><h3>Yield Prediction</h3><p>Random Forest Regression uses crop details and sensor features to estimate yield.</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-bell"></i></div><h3>Threshold Alerts</h3><p>Configurable alerts when parameters cross defined safe ranges.</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-user-shield"></i></div><h3>Role-Based Access</h3><p>Farmers manage farms; Administrators handle devices and users.</p></div>
+</div>
+</div>
+</section>
+
+<section id="architecture" class="section">
+<div class="container">
+<div class="section-header"><h2>System Architecture</h2></div>
+<div class="arch-flow">
+<div class="arch-step"><div class="arch-icon"><i class="fas fa-tint"></i></div><h4>Sensors</h4><p>Moisture<br>DHT22<br>BH1750</p></div>
+<div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+<div class="arch-step"><div class="arch-icon"><i class="fas fa-microchip"></i></div><h4>ESP32</h4><p>Read &<br>HTTP POST</p></div>
+<div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+<div class="arch-step"><div class="arch-icon"><i class="fas fa-cloud"></i></div><h4>Flask API</h4><p>Validate<br>& Store</p></div>
+<div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+<div class="arch-step"><div class="arch-icon"><i class="fas fa-desktop"></i></div><h4>Dashboard</h4><p>Live data<br>& Charts</p></div>
+<div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+<div class="arch-step"><div class="arch-icon"><i class="fas fa-robot"></i></div><h4>ML Model</h4><p>Random Forest<br>Yield Estimate</p></div>
+</div>
+</div>
+</section>
+
+<section id="tech" class="section">
+<div class="container">
+<div class="section-header"><h2>Technology Stack</h2></div>
+<div class="tech-grid">
+<div class="tech-card"><h4><i class="fas fa-microchip"></i> Hardware</h4><ul><li>ESP32 Board</li><li>Soil Moisture Sensor</li><li>DHT22</li><li>BH1750</li></ul></div>
+<div class="tech-card"><h4><i class="fas fa-code"></i> Firmware</h4><ul><li>Arduino C/C++</li><li>Wi-Fi + HTTP</li></ul></div>
+<div class="tech-card"><h4><i class="fas fa-server"></i> Backend</h4><ul><li>Python Flask</li><li>MySQL</li></ul></div>
+<div class="tech-card"><h4><i class="fas fa-laptop-code"></i> Frontend</h4><ul><li>HTML/CSS/JS</li><li>Chart.js</li></ul></div>
+<div class="tech-card"><h4><i class="fas fa-brain"></i> ML</h4><ul><li>Scikit-learn</li><li>Random Forest</li></ul></div>
+<div class="tech-card"><h4><i class="fas fa-tools"></i> Tools</h4><ul><li>VS Code</li><li>GitHub</li></ul></div>
+</div>
+</div>
+</section>
+
+<section id="team" class="section">
+<div class="container">
+<div class="section-header"><h2>Project Team</h2><p>II Year B.Tech – I Sem • CSE & CSE(AI) • VVITU</p></div>
+<div class="team-grid">
+<div class="team-card"><div class="team-avatar">MD</div><h4>M. Deekshith</h4><p>2025DAMBT11155</p></div>
+<div class="team-card"><div class="team-avatar">MN</div><h4>M. Naga Deepak</h4><p>2025DAMBT11156</p></div>
+<div class="team-card"><div class="team-avatar">MD</div><h4>M. Dinesh</h4><p>2025DAMBT11157</p></div>
+<div class="team-card"><div class="team-avatar">MS</div><h4>M. Sriram</h4><p>2025DAMBT11158</p></div>
+<div class="team-card"><div class="team-avatar">MK</div><h4>M. Kavya</h4><p>2025DAMBT11159</p></div>
+<div class="team-card"><div class="team-avatar">PP</div><h4>P. Pavan Manohar Surya</h4><p>2026DAIBT2L015</p></div>
+</div>
+<div class="guide-card">
+<i class="fas fa-chalkboard-teacher"></i>
+<div><h4>Under the Supervision of</h4><p><strong>Dr. Mahammad Firose Shaik</strong><br>Associate Professor, Dept of CSE & AI</p></div>
+</div>
+<div class="university">
+<p>Department of Computer Science and Engineering<br><strong>Vasireddy Venkatadri International Technological University</strong><br>Nambur (V), Pedakakani (M), Guntur – 522 508</p>
+</div>
+</div>
+</section>
+
+<section class="section cta">
+<div class="container">
+<h2>Explore the Project</h2>
+<p>View the interactive dashboard and source code on GitHub.</p>
+<div class="cta-actions">
+<a href="dashboard.html" class="btn btn-primary"><i class="fas fa-tachometer-alt"></i> Open Dashboard</a>
+<a href="https://github.com/Sriram-554/IoT-Crop-Yield-Monitoring-System" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> View Repository</a>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-brand"><i class="fas fa-seedling"></i> CropYieldIoT</div>
+<p>IoT-Based Crop Yield Monitoring and Prediction System • Software Engineering PBL 2026-27</p>
+<p class="disclaimer">Academic prototype. Yield estimates are indicative only.</p>
+</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
